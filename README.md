@@ -32,7 +32,7 @@ android-bridge/          Kotlin 안드로이드 앱
     NavParser.kt               문구 → 방향·거리·도로명·도착·속도
     NavUpdate.kt / BridgeBus.kt
 
-.github/workflows/build-apk.yml   푸시 시 APK 빌드 + 릴리스 첨부
+ci/build-apk.yml         GitHub Actions 워크플로 원본 (아래 설명 참고)
 test/                    프로토콜·경로·UI 테스트 (Node)
 ```
 
@@ -65,6 +65,13 @@ gradle assembleDebug        # JDK 17, Android SDK 34
 
 Android Studio에서 열어 실행해도 됩니다. 릴리스 빌드는 디버그 키로 서명되어
 별도 키 없이 설치할 수 있습니다.
+
+### APK 자동 빌드 (선택)
+
+`ci/build-apk.yml`이 Actions 워크플로 원본입니다. 자동 빌드를 쓰려면
+`.github/workflows/build-apk.yml`로 복사해 커밋하고 저장소의 Actions를 켜면 됩니다.
+(저장소에 푸시하는 도구에 Workflows 권한이 없으면 워크플로 파일 생성이 거부되므로,
+GitHub 웹 편집기로 추가하는 편이 확실합니다.)
 
 ### 통신 형식
 
