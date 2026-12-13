@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">HUD 브릿지</string>
+    <string name="hud_url">https://hud.wishwifi.com/app.html</string>
+</resources>

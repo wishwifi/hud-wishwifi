@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 글래스 HUD 콘솔 | Even G1 직결 내비게이션 · hud.wishwifi.com</title>
+<meta name="description" content="Even Realities G1 AI 글래스에 턴바이턴 안내를 직접 띄우는 무료 웹 HUD. 카카오내비·네이버 지도·구글 맵 알림을 받아 방향·거리·도로명·도착 시각을 안경과 차량 미러 HUD에 표시합니다. 설치·서버비 0원.">
+<link rel="canonical" href="https://hud.wishwifi.com/app.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#04100a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="위시 와이파이 HUD">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="AI 글래스 HUD 콘솔 | Even G1 직결 내비게이션">
+<meta property="og:description" content="G1 안경에 턴바이턴 카드를 직접 전송하고, 카카오내비·네이버 지도 알림을 HUD로 받아보세요. 무료·키 없음.">
+<meta property="og:url" content="https://hud.wishwifi.com/app.html">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2304100a'/%3E%3Cpath d='M50 20 L66 56 H58 V80 H42 V56 H34 Z' fill='%233dff9e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/hud.css?v=20261213a">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8530756154544319" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip" href="#console">본문으로 바로가기</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="./">
+      <span class="brand-mark" aria-hidden="true">🕶️</span>
+      <span class="brand-text"><b>위시 와이파이 HUD</b><span>hud.wishwifi.com</span></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">소개</a>
+      <a href="guide.html">설치 가이드</a>
+      <a href="guide.html#apk">브릿지 APK</a>
+      <a class="cta" href="#console">HUD 켜기</a>
+    </nav>
+  </div>
+</header>
+
+<main id="console" class="console">
+<div class="wrap">
+
+  <div class="topbar">
+    <div>
+      <div class="kicker">HUD CONSOLE</div>
+      <h1 style="font-size:clamp(20px,3.2vw,28px);font-weight:900;margin:0">AI 글래스 HUD 콘솔</h1>
+    </div>
+    <div class="chips">
+      <span class="chip" id="chip-gps"><i></i>GPS 대기</span>
+      <span class="chip" id="chip-glasses"><i></i>안경 미연결</span>
+      <span class="chip" id="chip-bridge"><i></i>브릿지 대기</span>
+    </div>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="HUD 기능">
+    <button class="tab" role="tab" id="tab-nav" aria-controls="pane-nav" aria-selected="true">길찾기</button>
+    <button class="tab" role="tab" id="tab-glasses" aria-controls="pane-glasses" aria-selected="false">안경 직결</button>
+    <button class="tab" role="tab" id="tab-bridge" aria-controls="pane-bridge" aria-selected="false">브릿지·내비 알림</button>
+    <button class="tab" role="tab" id="tab-mirror" aria-controls="pane-mirror" aria-selected="false">미러 HUD</button>
+  </div>
+
+  <!-- 길찾기 -->
+  <section class="tabpane" id="pane-nav" role="tabpanel" aria-labelledby="tab-nav">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>HUD 미리보기</h2>
+        <span class="hint">안경에 보내는 것과 같은 모노크롬 그린 레이아웃</span>
+      </div>
+      <div class="hud-stage">
+        <span class="frame-note">EVEN G1 · MONO GREEN</span>
+        <canvas id="hudCanvas" width="576" height="136" aria-label="HUD 미리보기 화면"></canvas>
+      </div>
+      <div class="hud-tools">
+        <div class="seg" role="group" aria-label="HUD 해상도">
+          <button type="button" data-hud-size="576" aria-pressed="true">576×136 · G1</button>
+          <button type="button" data-hud-size="600" aria-pressed="false">600×600</button>
+        </div>
+        <button class="btn btn-sm" id="btn-open-mirror" type="button">미러 HUD 전체화면</button>
+        <button class="btn btn-sm" data-demo="kakaonavi" type="button">카카오내비 데모</button>
+        <button class="btn btn-sm" data-demo="googlemaps" type="button">구글 맵 데모</button>
+        <button class="btn btn-sm btn-ghost" id="btn-demo-stop" type="button">데모 정지</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>웹 자체 길찾기</h2>
+        <span class="hint">OpenStreetMap · OSRM · API 키 없음</span>
+      </div>
+      <div class="field">
+        <label for="origin-input">출발지 <span class="help" style="font-weight:400">— 비우면 현재 위치(GPS)</span></label>
+        <form id="origin-form" class="row" autocomplete="off">
+          <input class="input" id="origin-input" name="q" type="search" placeholder="예: 서울역, 집, 회사 (비우면 GPS)" aria-label="출발지 검색">
+          <button class="btn btn-sm" type="submit">검색</button>
+        </form>
+        <ul class="results" id="origin-results"></ul>
+        <div id="origin-picked" class="help hidden"></div>
+      </div>
+      <div class="field">
+        <label for="dest-input">목적지 검색</label>
+        <form id="dest-form" class="row" autocomplete="off">
+          <input class="input" id="dest-input" name="q" type="search" placeholder="예: 강남역, 서울시청, 제주공항, 부산역" aria-label="목적지 검색">
+          <button class="btn btn-primary" type="submit">검색</button>
+        </form>
+        <ul class="results" id="dest-results"></ul>
+        <div id="dest-picked" class="help hidden"></div>
+      </div>
+      <div class="row" style="align-items:center;gap:12px;margin:4px 0 12px">
+        <button class="btn btn-sm" id="btn-locate" type="button">현재 위치 확인</button>
+        <button class="btn btn-sm btn-ghost" id="btn-origin-clear" type="button">출발지 GPS로</button>
+        <span class="help" id="origin-note">출발지: 현재 위치(GPS)</span>
+      </div>
+      <div class="row">
+        <button class="btn btn-green btn-lg" id="btn-nav-start" type="button">길찾기 시작</button>
+        <button class="btn btn-ghost" id="btn-nav-stop" type="button" disabled>정지</button>
+      </div>
+      <div class="row" style="margin-top:14px;gap:18px">
+        <label class="switch"><input type="checkbox" id="btn-voice"> 음성 안내</label>
+        <label class="switch"><input type="checkbox" id="btn-hudsend" checked> 안경으로 전송</label>
+      </div>
+      <div id="route-summary" class="note hidden" style="margin-top:14px"></div>
+      <p class="mini-note" style="margin-top:10px">처음 시작할 때 브라우저가 위치 권한을 물어봅니다. 실내에서는 GPS 정확도가 떨어지니 창가나 실외에서 시작하세요.</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>실시간 안내</h2>
+        <span class="hint" id="nav-app"></span>
+      </div>
+      <div class="nav-now">
+        <div class="arrow" id="nav-arrow" aria-hidden="true">↑</div>
+        <div>
+          <div class="dist" id="nav-dist">—</div>
+          <div class="road" id="nav-road">목적지를 검색하고 길찾기를 시작하세요</div>
+          <div class="meta" id="nav-meta"></div>
+        </div>
+      </div>
+      <ol class="steps" id="steps"></ol>
+    </div>
+
+    <div class="ad-slot">
+      <div class="ad-label">광고</div>
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8530756154544319" data-ad-slot="7372049826" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+  </section>
+
+  <!-- 안경 -->
+  <section class="tabpane" id="pane-glasses" role="tabpanel" aria-labelledby="tab-glasses" hidden>
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Even Realities G1 연결</h2>
+        <span class="hint">Nordic UART(NUS) · Web Bluetooth</span>
+      </div>
+      <p class="help" style="margin-top:0">안경 두 쪽(왼팔·오른팔)은 각각 별도 블루투스 기기입니다. 아래 버튼을 한 번씩 눌러 각각 연결하세요. 크롬은 보안상 기기 선택 창을 클릭으로만 띄울 수 있어, 연결 버튼을 <b>두 번</b> 눌러야 합니다.</p>
+      <div class="row" style="margin:12px 0">
+        <button class="btn btn-green" id="btn-pair-left" type="button">왼쪽 렌즈 연결</button>
+        <button class="btn btn-green" id="btn-pair-right" type="button">오른쪽 렌즈 연결</button>
+        <button class="btn btn-ghost" id="btn-gl-disconnect" type="button">전체 해제</button>
+      </div>
+      <table class="tbl">
+        <thead><tr><th>구분</th><th>상태</th><th>배터리</th></tr></thead>
+        <tbody>
+          <tr><td>왼쪽 (L)</td><td id="gl-left">미연결</td><td>연결 후 표시</td></tr>
+          <tr><td>오른쪽 (R)</td><td id="gl-right">미연결</td><td>연결 후 표시</td></tr>
+        </tbody>
+      </table>
+      <div class="note warn">
+        <p><b>지원 환경</b> 안드로이드 크롬(HTTPS)에서 Web Bluetooth를 사용합니다. 아이폰 사파리는 Web Bluetooth가 없어 안경 직결이 불가능하고, 미러 HUD·브릿지 알림 표시는 그대로 쓸 수 있습니다.</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h2>안경에 글자 보내기</h2><span class="hint">0x4E 텍스트 카드</span></div>
+      <div class="field">
+        <label for="gl-text-input">보낼 문구 (여러 줄 가능)</label>
+        <textarea class="input" id="gl-text-input" rows="3" placeholder="예:&#10;3시에 강남역 2번 출구&#10;우산 챙기기"></textarea>
+      </div>
+      <div class="row">
+        <button class="btn btn-primary" id="btn-gl-text" type="button">안경으로 전송</button>
+        <button class="btn btn-ghost" id="btn-gl-text-now" type="button">현재 시각 카드</button>
+        <button class="btn btn-ghost" id="btn-gl-clear" type="button">화면 지우기</button>
+      </div>
+      <p class="mini-note">길찾기 중에는 내비게이션 카드가 우선 표시됩니다. 텍스트 카드는 내비게이션을 멈춘 뒤 보내면 잘 보입니다.</p>
+    </div>
+  </section>
+
+  <!-- 브릿지 -->
+  <section class="tabpane" id="pane-bridge" role="tabpanel" aria-labelledby="tab-bridge" hidden>
+    <div class="panel">
+      <div class="panel-head">
+        <h2>내비 앱 알림 받기</h2>
+        <span class="hint">로컬 WebSocket · 127.0.0.1:8765</span>
+      </div>
+      <p class="help" style="margin-top:0">카카오내비·네이버 지도·구글 맵·티맵이 띄우는 <b>진행 중 안내 알림</b>을 안드로이드 브릿지 앱이 읽어서 이 페이지로 넘겨 줍니다. 브라우저 탭을 열어 두면 안경과 미러 HUD에 그대로 표시됩니다.</p>
+      <div class="row" style="margin:12px 0">
+        <button class="btn btn-primary" id="btn-bridge-toggle" type="button">브릿지 수신 끄기</button>
+        <a class="btn btn-green" href="guide.html#apk">브릿지 APK 받기</a>
+        <a class="btn btn-ghost" href="guide.html">설치 방법 보기</a>
+      </div>
+      <table class="tbl">
+        <thead><tr><th>내비 앱</th><th>패키지</th><th>읽는 값</th></tr></thead>
+        <tbody>
+          <tr><td>카카오내비</td><td><code>com.locnall.KimGiSa</code></td><td>방향·남은 거리·도로명·도착 시각</td></tr>
+          <tr><td>네이버 지도</td><td><code>com.nhn.android.nmap</code></td><td>회전 안내·거리·도로명</td></tr>
+          <tr><td>구글 맵</td><td><code>com.google.android.apps.maps</code></td><td>턴 종류·거리·도로명(한/영)</td></tr>
+          <tr><td>티맵</td><td><code>com.skt.tmap.ku</code></td><td>방향·거리·도로명·속도</td></tr>
+        </tbody>
+      </table>
+      <div class="note">
+        <p><b>브릿지 없이 바로 확인</b> 아래 데모 버튼을 누르면 실제 알림과 같은 형식의 값이 들어옵니다. 먼저 안경·미러 HUD가 어떻게 반응하는지 확인해 보세요.</p>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn btn-sm" data-demo="kakaonavi" type="button">카카오내비</button>
+        <button class="btn btn-sm" data-demo="navermap" type="button">네이버 지도</button>
+        <button class="btn btn-sm" data-demo="googlemaps" type="button">구글 맵</button>
+        <button class="btn btn-sm" data-demo="tmap" type="button">티맵</button>
+        <button class="btn btn-sm btn-ghost" id="btn-demo-stop2" type="button">정지</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h2>마지막으로 받은 값</h2><span class="hint">JSON</span></div>
+      <pre><code id="bridge-last">아직 수신된 값이 없습니다.</code></pre>
+      <p class="mini-note">브릿지 앱은 <code>{"type":"nav","app":"kakaonavi","direction":"left","distance":300,"road":"테헤란로","eta":"오후 3:20"}</code> 형태로 보냅니다. 앱을 직접 만들었다면 이 형식만 맞추면 됩니다.</p>
+    </div>
+  </section>
+
+  <!-- 미러 -->
+  <section class="tabpane" id="pane-mirror" role="tabpanel" aria-labelledby="tab-mirror" hidden>
+    <div class="panel">
+      <div class="panel-head"><h2>차량 미러 HUD</h2><span class="hint">풀스크린 · 고대비</span></div>
+      <p class="help" style="margin-top:0">휴대폰을 차량 대시보드에 눕혀 두고 앞유리에 비춰 쓰는 모드입니다. 좌우 반전을 켜면 유리에 비친 글자가 정상으로 읽힙니다. 화면 꺼짐을 막는 Wake Lock을 함께 켭니다.</p>
+      <ul>
+        <li>큰 화살표·남은 거리·도로명·도착 시각</li>
+        <li>속도(km/h)·방위 표시</li>
+        <li>좌우 반전(유리 반사) 켜기/끄기</li>
+        <li>야간에도 눈부시지 않은 모노크롬 그린</li>
+      </ul>
+      <div class="row">
+        <button class="btn btn-green btn-lg" id="btn-open-mirror2" type="button" onclick="document.getElementById('btn-open-mirror').click()">미러 HUD 켜기</button>
+      </div>
+      <p class="mini-note" style="margin-top:12px">운전 중에는 조작하지 말고, 출발 전에 켜 두세요.</p>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>연결 상태</h2><span class="hint">HUD로 들어오는 경로</span></div>
+      <div class="chips">
+        <span class="chip on"><i></i>웹 길찾기(OSRM)</span>
+        <span class="chip"><i></i>로컬 브릿지(ws://127.0.0.1:8765)</span>
+        <span class="chip"><i></i>WebView postMessage</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="panel">
+    <div class="panel-head"><h2>동작 로그</h2><span class="hint">문제가 있으면 이 내용을 확인하세요</span></div>
+    <div class="log" id="log" aria-live="polite"></div>
+  </div>
+
+</div>
+</main>
+
+<!-- 미러 HUD 오버레이 -->
+<div class="mirror" id="mirror" aria-hidden="true">
+  <div class="mir-inner">
+    <div class="m-top">
+      <span>HUD · MIRROR</span>
+      <span id="m-app"></span>
+    </div>
+    <div class="m-mid">
+      <div class="m-arrow" id="m-arrow" aria-hidden="true">↑</div>
+      <div>
+        <div class="m-dist" id="m-dist">—</div>
+        <div class="m-road" id="m-road"></div>
+        <div style="font-size:clamp(11px,1.8vw,20px);color:#4fdc95;margin-top:.5em" id="m-eta"></div>
+      </div>
+    </div>
+    <div class="m-bot">
+      <div>
+        <div class="m-speed" id="m-speed">0</div>
+        <div>km/h</div>
+      </div>
+      <div style="text-align:center">
+        <div class="m-speed" id="m-bearing" style="font-size:clamp(18px,3vw,40px)">—</div>
+        <div>방위</div>
+      </div>
+      <div style="text-align:right">hud.wishwifi.com</div>
+    </div>
+  </div>
+  <div class="m-controls">
+    <label class="switch" style="color:#9fffc9"><input type="checkbox" id="mirror-flip" checked> 반전</label>
+    <button class="btn" id="mirror-close" type="button">닫기</button>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <div><b style="color:#93a9a3">위시 와이파이 HUD</b> · hud.wishwifi.com</div>
+      <div>무료·회원가입 없음·서버비 0원. 지도 데이터 © OpenStreetMap contributors, 경로 OSRM.</div>
+    </div>
+    <div class="fl">
+      <a href="./">소개</a>
+      <a href="guide.html">설치 가이드</a>
+      <a href="privacy.html">개인정보</a>
+      <a href="https://www.wishwifi.com/" target="_blank" rel="noopener">블로그</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/g1.js?v=20261213a"></script>
+<script src="assets/route.js?v=20261213a"></script>
+<script src="assets/app.js?v=20261213a"></script>
+</body>
+</html>
