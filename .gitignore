@@ -2,3 +2,8 @@ hud-deploy.zip
 *.zip.tmp
 .DS_Store
 node_modules/
+# 서명 키·비밀번호는 절대 커밋하지 않습니다
+android-bridge/keystore/
+**/*.jks
+**/*.keystore
+**/keystore.properties

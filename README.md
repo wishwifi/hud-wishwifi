@@ -25,13 +25,15 @@ web/                     정적 사이트 (Netlify 배포 대상)
 
 android-bridge/          Kotlin 안드로이드 앱
   app/src/main/java/com/wishwifi/hudbridge/
-    MainActivity.kt            상태·권한·WebView
+    MainActivity.kt            음성 목적지 입력·내비 선택·권한·상태·WebView
+    NavLauncher.kt             음성/입력 목적지 → 내비 앱 4종 실행 (Play 스토어 폴백)
     BridgeService.kt           포그라운드 서비스 + 로컬 WebSocket
     LocalWebSocketServer.kt    127.0.0.1:8765
     NavNotificationListener.kt 알림 접근 (4개 내비 앱만)
     NavParser.kt               문구 → 방향·거리·도로명·도착·속도
     NavUpdate.kt / BridgeBus.kt
 
+play-store/              Play 스토어 등록 자료 (아이콘·특징 그래픽·스토어 문안·데이터 보안 가이드)
 ci/build-apk.yml         GitHub Actions 워크플로 원본 (아래 설명 참고)
 test/                    프로토콜·경로·UI 테스트 (Node)
 ```
@@ -48,10 +50,13 @@ python3 -m http.server 8080
 
 Web Bluetooth는 HTTPS(또는 localhost)에서만 동작합니다.
 
-## 브릿지 앱 (빌드 완료)
+## 브릿지 앱 (v1.1.0)
 
-- `web/downloads/hud-wishwifi-bridge.apk` — 릴리스 빌드 2.5MB, `com.wishwifi.hudbridge`, minSdk 26, targetSdk 34, 디버그 키 서명
-- `web/downloads/hud-bridge-debug.apk` — 디버그 빌드 3.2MB
+- `downloads/hud-wishwifi-bridge-v1.1.0.aab` — Play 업로드용 서명 AAB (versionCode 2, versionName 1.1.0)
+- `downloads/hud-wishwifi-bridge-v1.1.0.apk` — 같은 키로 서명한 테스트 설치용 APK
+- `web/downloads/hud-wishwifi-bridge.apk` — v1.0.0 릴리스 빌드 2.5MB (디버그 키 서명)
+- **새 기능**: ‘말로 목적지 입력’(ko-KR 음성 인식) → 선택한 내비 앱(카카오내비·네이버 지도·구글 맵·티맵) 자동 실행, 앱 미설치 시 Play 스토어 폴백
+- 업로드 키: `android-bridge/keystore/upload-keystore.jks` (git 제외, 비밀번호는 같은 폴더 README.txt)
 - 빌드 환경: JDK 17 (Temurin 17.0.21), Gradle 8.7, Android SDK platform 34 / build-tools 34.0.0
 
 ```bash
