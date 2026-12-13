@@ -3,7 +3,8 @@
 Even Realities **G1** AI 글래스에 턴바이턴 안내를 띄우는 **무료 정적 웹 앱**과,
 카카오내비 · 네이버 지도 · 구글 맵 · 티맵의 진행 중 알림을 읽어 전달하는 **안드로이드 브릿지 앱**입니다.
 
-- 웹: https://hud.wishwifi.com
+- 웹: https://hud.wishwifi.com (현재 https://wishwifi-hud.netlify.app)
+- APK: [v1.0.0 릴리스](https://github.com/wishwifi/hud-wishwifi/releases/tag/v1.0.0) · 사이트 `/downloads/hud-wishwifi-bridge.apk`
 - 비용: 서버·API 키·토큰 0원 (정적 파일 + 브라우저 실행)
 - 지도: OpenStreetMap / Photon / OSRM
 
@@ -47,7 +48,14 @@ python3 -m http.server 8080
 
 Web Bluetooth는 HTTPS(또는 localhost)에서만 동작합니다.
 
-## 브릿지 앱
+## 브릿지 앱 (빌드 완료)
+
+- `web/downloads/hud-wishwifi-bridge.apk` — 릴리스 빌드 2.5MB, `com.wishwifi.hudbridge`, minSdk 26, targetSdk 34, 디버그 키 서명
+- `web/downloads/hud-bridge-debug.apk` — 디버그 빌드 3.2MB
+- 빌드 환경: JDK 17 (Temurin 17.0.21), Gradle 8.7, Android SDK platform 34 / build-tools 34.0.0
+
+```bash
+cd android-bridge
 
 ```bash
 cd android-bridge
