@@ -15,7 +15,7 @@
 <meta property="og:description" content="G1 연결, 브릿지 APK 설치, 알림 권한, 앱별 설정, 문제 해결까지 한 페이지에.">
 <meta property="og:url" content="https://hud.wishwifi.com/guide.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2304100a'/%3E%3Cpath d='M50 20 L66 56 H58 V80 H42 V56 H34 Z' fill='%233dff9e'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/hud.css?v=20261213a">
+<link rel="stylesheet" href="assets/hud.css?v=20261215a">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8530756154544319" crossorigin="anonymous"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"AI 글래스 HUD와 안드로이드 브릿지 설치하기","inLanguage":"ko","totalTime":"PT8M","step":[{"@type":"HowToStep","name":"HUD 콘솔 열기","text":"안드로이드 크롬에서 hud.wishwifi.com/app.html을 엽니다."},{"@type":"HowToStep","name":"G1 안경 연결","text":"안경 직결 탭에서 왼쪽과 오른쪽 렌즈를 각각 연결합니다."},{"@type":"HowToStep","name":"브릿지 APK 설치","text":"브릿지 앱을 설치하고 알림 접근 권한을 허용합니다."},{"@type":"HowToStep","name":"내비 앱 실행","text":"카카오내비나 네이버 지도를 켜고 안내를 시작하면 HUD에 값이 표시됩니다."}]}</script>
 </head>
@@ -42,6 +42,28 @@
   <div class="kicker">SETUP GUIDE</div>
   <h1 style="font-size:clamp(24px,4vw,36px);font-weight:900">설치 가이드</h1>
   <p class="lede" style="font-size:15.5px">안경만 연결해서 쓰는 방법(3분)과, 카카오내비·네이버 지도 알림까지 받는 방법(8분)을 나눠서 설명합니다. 두 방법은 함께 써도 됩니다.</p>
+
+  <div class="share-bar" data-share-bar data-share-url="https://hud.wishwifi.com/">
+    <div class="share-head">
+      <span class="share-ico" aria-hidden="true">🔗</span>
+      <span class="share-copy">
+        <b>가이드가 도움이 됐다면 공유해 주세요</b>
+        <span>카카오톡·X·링크 복사로 바로 공유할 수 있습니다</span>
+      </span>
+    </div>
+    <div class="share-actions">
+      <button type="button" class="share-btn share-kakao" data-share="kakao" aria-label="카카오톡으로 공유"><span aria-hidden="true">💬</span>카카오톡</button>
+      <button type="button" class="share-btn" data-share="native" aria-label="휴대폰 기본 공유 창 열기"><span aria-hidden="true">📤</span>공유하기</button>
+      <button type="button" class="share-btn share-x" data-share="x" aria-label="X(트위터)에 공유"><span class="x-glyph" aria-hidden="true">𝕏</span>X</button>
+      <button type="button" class="share-btn" data-share="copy" aria-label="링크 복사"><span aria-hidden="true">🔗</span>링크 복사</button>
+    </div>
+    <div class="share-fallback" hidden>
+      <p>이 브라우저는 공유 창을 지원하지 않습니다. 링크를 복사해 두었으니 카카오톡 대화창에 붙여넣어 보내세요.</p>
+      <a class="share-btn share-kakao" href="kakaotalk://" rel="noopener">카카오톡 열기</a>
+      <button type="button" class="share-btn" data-share="copy">링크 다시 복사</button>
+    </div>
+    <div class="share-toast" role="status" aria-live="polite" hidden></div>
+  </div>
 
   <div class="toc">
     <b>목차</b>
@@ -251,5 +273,6 @@ gradle assembleDebug
     </div>
   </div>
 </footer>
+<script src="assets/share.js?v=20261215a"></script>
 </body>
 </html>

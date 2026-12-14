@@ -16,7 +16,7 @@
 <meta property="og:url" content="https://hud.wishwifi.com/app.html">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2304100a'/%3E%3Cpath d='M50 20 L66 56 H58 V80 H42 V56 H34 Z' fill='%233dff9e'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/hud.css?v=20261213a">
+<link rel="stylesheet" href="assets/hud.css?v=20261215a">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8530756154544319" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -49,6 +49,28 @@
       <span class="chip" id="chip-glasses"><i></i>안경 미연결</span>
       <span class="chip" id="chip-bridge"><i></i>브릿지 대기</span>
     </div>
+  </div>
+
+  <div class="share-bar" data-share-bar data-share-url="https://hud.wishwifi.com/">
+    <div class="share-head">
+      <span class="share-ico" aria-hidden="true">🔗</span>
+      <span class="share-copy">
+        <b>친구에게 HUD 보내기</b>
+        <span>카카오톡·X·링크 복사로 바로 공유할 수 있습니다</span>
+      </span>
+    </div>
+    <div class="share-actions">
+      <button type="button" class="share-btn share-kakao" data-share="kakao" aria-label="카카오톡으로 공유"><span aria-hidden="true">💬</span>카카오톡</button>
+      <button type="button" class="share-btn" data-share="native" aria-label="휴대폰 기본 공유 창 열기"><span aria-hidden="true">📤</span>공유하기</button>
+      <button type="button" class="share-btn share-x" data-share="x" aria-label="X(트위터)에 공유"><span class="x-glyph" aria-hidden="true">𝕏</span>X</button>
+      <button type="button" class="share-btn" data-share="copy" aria-label="링크 복사"><span aria-hidden="true">🔗</span>링크 복사</button>
+    </div>
+    <div class="share-fallback" hidden>
+      <p>이 브라우저는 공유 창을 지원하지 않습니다. 링크를 복사해 두었으니 카카오톡 대화창에 붙여넣어 보내세요.</p>
+      <a class="share-btn share-kakao" href="kakaotalk://" rel="noopener">카카오톡 열기</a>
+      <button type="button" class="share-btn" data-share="copy">링크 다시 복사</button>
+    </div>
+    <div class="share-toast" role="status" aria-live="polite" hidden></div>
   </div>
 
   <div class="tabs" role="tablist" aria-label="HUD 기능">
@@ -307,8 +329,9 @@
   </div>
 </footer>
 
-<script src="assets/g1.js?v=20261213a"></script>
-<script src="assets/route.js?v=20261213a"></script>
-<script src="assets/app.js?v=20261213a"></script>
+<script src="assets/g1.js?v=20261215a"></script>
+<script src="assets/route.js?v=20261215a"></script>
+<script src="assets/app.js?v=20261215a"></script>
+<script src="assets/share.js?v=20261215a"></script>
 </body>
 </html>

@@ -241,3 +241,39 @@ table.tbl td code{white-space:nowrap}
 .divider{height:1px;background:var(--line);margin:18px 0}
 .pill-row{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 0}
 .pill{font-size:11px;font-family:var(--mono);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 9px;background:#070f13}
+
+/* 공유 바 (카카오톡·기본 공유 시트·X·링크 복사) */
+.share-bar{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;width:100%;max-width:100%;margin:18px 0;padding:14px 16px;border:1px solid #1d5d43;border-radius:14px;background:linear-gradient(180deg,#061710,#040d0a);box-shadow:inset 0 0 40px rgba(61,255,158,.06)}
+.share-head{display:flex;align-items:center;gap:10px;flex:1 1 240px;min-width:0}
+.share-ico{flex:0 0 auto;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#08180f;border:1px solid #1d5d43;font-size:16px;line-height:1}
+.share-copy{display:flex;flex-direction:column;min-width:0;line-height:1.3}
+.share-copy b{font-size:13.5px;color:var(--text)}
+.share-copy>span{font-size:11.5px;color:var(--muted2)}
+.share-actions{display:flex;flex-wrap:wrap;gap:6px;min-width:0;max-width:100%}
+.share-btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;max-width:100%;font-family:inherit;font-size:12.5px;font-weight:700;line-height:1;color:var(--text);background:#0b161c;border:1px solid var(--line2);border-radius:10px;padding:9px 12px;cursor:pointer;white-space:nowrap;transition:.15s}
+.share-btn:hover{background:#0f1e26;border-color:#2e4a58;color:var(--text);text-decoration:none;transform:translateY(-1px)}
+.share-btn:active{transform:none}
+.share-btn:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.share-kakao{background:#1d1704;border-color:#5c4a1d;color:#ffe08a}
+.share-kakao:hover{background:#272006;border-color:#7a6326;color:#ffe9a8}
+.share-x{background:#0b1418;border-color:#2a3a42}
+.share-x .x-glyph{font-family:var(--mono);font-size:13px;font-weight:800}
+.share-fallback{flex:1 1 100%;min-width:0;margin-top:2px;border-top:1px dashed #1d5d43;padding-top:10px}
+.share-fallback[hidden]{display:none}
+.share-fallback p{margin:0 0 8px;font-size:12.5px;color:var(--muted)}
+.share-fallback .share-btn{font-size:12px;padding:8px 11px}
+.share-toast{position:fixed;left:50%;bottom:22px;z-index:120;max-width:calc(100vw - 28px);transform:translate(-50%,12px);opacity:0;pointer-events:none;text-align:center;font-size:13px;font-weight:700;color:#d6ffe9;background:#0b2419;border:1px solid #2cb97a;border-radius:12px;padding:11px 16px;box-shadow:0 14px 40px rgba(0,0,0,.55);transition:opacity .18s ease,transform .18s ease}
+.share-toast[hidden]{display:none}
+.share-toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:600px){
+  .share-bar{padding:13px;gap:10px}
+  .share-head{flex:1 1 100%}
+  .share-actions{flex:1 1 100%;width:100%;gap:6px}
+  .share-btn{flex:1 1 auto;padding:10px 10px;font-size:12px}
+}
+@media (max-width:380px){
+  .share-actions{gap:5px}
+  .share-btn{flex:1 1 45%;font-size:11.5px;padding:9px 8px}
+  .share-copy b{font-size:13px}
+  .share-copy>span{font-size:11px}
+}
