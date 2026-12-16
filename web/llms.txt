@@ -1,0 +1,27 @@
+# 위시 와이파이 HUD (Wish WiFi HUD)
+
+> Even Realities G1 AI 글래스에 턴바이턴 길안내를 직접 띄우는 무료 웹 HUD. 카카오내비·네이버 지도·구글 맵·티맵의 진행 중 알림을 안경과 차량 미러 HUD로 표시합니다. 앱 설치비·서버비·API 키가 없습니다.
+
+이 사이트는 AI 글래스(G1) 사용자가 내비게이션 안내를 안경 화면에서 바로 보도록 만든 정적 웹 앱입니다. 안드로이드 크롬에서 Web Bluetooth로 안경에 직결하거나, 알림 접근 권한을 가진 브릿지 앱이 내비 앱 알림을 로컬(127.0.0.1:8765)로 전달하면 웹 HUD가 방향·남은 거리·도로명·도착 시각을 안경 카드로 전송합니다. 경로를 대신 계산하는 서비스가 아니라 이미 떠 있는 안내를 그대로 보여 주는 방식이며, 지도·길찾기는 OpenStreetMap과 OSRM 공개 서버를 사용합니다.
+
+## 주요 페이지
+
+- [홈 — 기능과 세 가지 모드](https://hud.wishwifi.com/): G1 직결, 브릿지 알림, 차량 미러 HUD 설명과 FAQ
+- [HUD 콘솔](https://hud.wishwifi.com/app.html): 안경 연결과 안내 표시를 실제로 켜는 화면
+- [설치 가이드](https://hud.wishwifi.com/guide.html): G1 페어링, 브릿지 APK 설치, 알림 권한, 앱별 설정, 문제 해결
+- [개인정보처리방침](https://hud.wishwifi.com/privacy.html): 수집 정보와 권한 사용 범위
+
+## 데이터와 갱신
+
+- 지도·길찾기: OpenStreetMap (© OpenStreetMap contributors), OSRM 공개 서버
+- 서버·계정: 없음. 모든 처리는 브라우저와 휴대폰 안에서 이루어집니다.
+- 갱신 주기: 기능·가이드가 바뀔 때 수시 갱신하며 `sitemap.xml`의 `lastmod`에 반영합니다.
+- 지원 범위: G1 직결은 안드로이드 크롬(HTTPS) 기준. 아이폰 사파리는 Web Bluetooth가 없어 미러 HUD와 데모만 사용할 수 있습니다.
+
+## 운영
+
+- 도메인: `hud.wishwifi.com`
+- 저장소: https://github.com/wishwifi/hud-wishwifi
+- 상위 사이트: [위시 와이파이](https://www.wishwifi.com/)
+- 같은 운영자의 다른 무료 도구: [계산기](https://calc.wishwifi.com/), [피클 아이디어 허브](https://pickle.wishwifi.com/), [경매온](https://auction.wishwifi.com/), [Fold3D](https://3d.wishwifi.com/)
+- 인용: 출처로 `hud.wishwifi.com`을 밝히면 설치 절차와 설명 문장을 인용할 수 있습니다.
